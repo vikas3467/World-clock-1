@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikas Live World Clock</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    font-family:'Orbitron', sans-serif;
+    color:#00f7ff;
+    transition:0.5s;
+}
+
+.light-mode{
+    background:#f4f4f4;
+    color:#111;
+}
+
+.container{
+    text-align:center;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 40px #00f7ff;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{box-shadow:0 0 20px #00f7ff;}
+    to{box-shadow:0 0 60px #00f7ff;}
+}
+
+#time{
+    font-size:60px;
+}
+
+#date{
+    margin-top:10px;
+    font-size:18px;
+}
+
+select, button{
+    margin-top:20px;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    font-family:'Orbitron';
+    cursor:pointer;
+}
+
+button{
+    background:#00f7ff;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌍 Live World Clock</h1>
+    <div id="time"></div>
+    <div id="date"></div>
+
+    <select id="timezone">
+        <option value="Asia/Kolkata">India</option>
+        <option value="America/New_York">New York</option>
+        <option value="Europe/London">London</option>
+        <option value="Asia/Tokyo">Tokyo</option>
+    </select>
+    <br>
+    <button onclick="toggleMode()">Toggle Theme</button>
+</div>
+
+<script>
+let selectedZone = "Asia/Kolkata";
+
+document.getElementById("timezone").addEventListener("change", function(){
+    selectedZone = this.value;
+});
+
+function updateClock(){
+    const now = new Date().toLocaleString("en-US", {timeZone: selectedZone});
+    const dateObj = new Date(now);
+
+    let h = dateObj.getHours();
+    let m = dateObj.getMinutes();
+    let s = dateObj.getSeconds();
+
+    h = h<10?"0"+h:h;
+    m = m<10?"0"+m:m;
+    s = s<10?"0"+s:s;
+
+    document.getElementById("time").innerHTML = h+":"+m+":"+s;
+    document.getElementById("date").innerHTML = dateObj.toDateString();
+}
+
+function toggleMode(){
+    document.body.classList.toggle("light-mode");
+}
+
+setInterval(updateClock,1000);
+updateClock();
+</script>
+
+<!-- Adsense Placeholder -->
+<!-- Replace YOUR-ADSENSE-ID -->
+<!--
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=YOUR-ADSENSE-ID"
+crossorigin="anonymous"></script>
+-->
+
+</body>
+</html>
